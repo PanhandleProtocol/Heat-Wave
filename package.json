@@ -1,0 +1,18 @@
+{
+  "name": "heat-wave",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint js --ext .js",
+    "test": "node --test tests",
+    "inspect-seed": "node scripts/seed-inspector.js",
+    "build": "node scripts/build.js",
+    "serve": "npx http-server -p 8080 -o",
+    "dev": "npm run build && npm run serve"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.12",
+    "eslint": "^8.56.0",
+    "puppeteer": "^24.29.1"
+  }
+}

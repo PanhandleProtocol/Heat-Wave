@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Wave - Hover Tank Combat</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Main HUD Elements -->
+    <div id="info">HEAT WAVE - Level 1</div>
+    <div id="health">HEALTH: <span id="healthValue">150</span>/<span id="healthMaxValue">150</span></div>
+    <div id="bossHealth">
+        <div id="bossHealthLabel">BOSS</div>
+        <div class="bossHealthBar">
+            <div id="bossHealthFill"></div>
+        </div>
+    </div>
+    <div id="portalMessage">PORTAL ACTIVATED - ENTER TO ADVANCE!</div>
+    <div id="controls">
+        W: Move Forward | S: Move Backward | A: Move Left | D: Move Right<br>
+        SPACE: Jump | SHIFT: Boost | MOUSE: Aim | CLICK: Shoot<br>
+        F3: Toggle Debug | F4: Toggle FPS<br>
+        <i>Click on the game to enable first-person controls</i>
+    </div>
+    <div id="gameOverScreen">
+        <div id="gameOverText">GAME OVER</div>
+        <div id="restartText">PRESS ANY KEY TO RESTART</div>
+        <button id="restartButton" onclick="restartGame()">RESTART MISSION</button>
+    </div>
+
+    <canvas id="hudCanvas"></canvas>
+
+    <!-- Developer Tools (Hidden by default, toggle with F3/F4) -->
+    <div id="fpsCounter">FPS: <span id="fpsValue">60</span></div>
+    <div id="debugPanel">
+        <div><strong>DEBUG INFO</strong></div>
+        <div>Position: <span id="debugPos">0, 0, 0</span></div>
+        <div>Velocity: <span id="debugVel">0, 0, 0</span></div>
+        <div>Terrain Height: <span id="debugTerrain">0</span></div>
+        <div>Enemies Alive: <span id="debugEnemies">0</span></div>
+        <div>Projectiles: <span id="debugProjectiles">0</span></div>
+        <div>Particles: <span id="debugParticles">0</span></div>
+        <div>Level: <span id="debugLevel">1</span></div>
+        <div>Portal Active: <span id="debugPortal">No</span></div>
+    </div>
+
+    <!-- Level Transition Overlay -->
+    <div id="transitionOverlay">
+        <div id="countdownText">3</div>
+        <div id="transitionMessage">REALITY SHIFTING...</div>
+    </div>
+
+    <!-- Load Three.js and game files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+    <script>
+        window.HEAT_WAVE_PLAYLIST = [
+            { file: "Track 1.wav", title: "Track 1" },
+            { file: "Track 2.wav", title: "Track 2" },
+            { file: "Track 3.wav", title: "Track 3" },
+            { file: "Track 4.wav", title: "Track 4" }
+        ];
+    </script>
+    <script src="dist/game.bundle.js"></script>
+</body>
+</html>
